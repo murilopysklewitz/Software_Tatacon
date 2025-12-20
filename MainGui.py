@@ -6,7 +6,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt
 import serial.tools.list_ports  
 from TataconSerialThread import TataconSerialThread
-from Sensor import SensorWidget
+from SensorWidget import SensorWidget
 
 class MainGui(QMainWindow):
     def __init__(self):
@@ -18,6 +18,8 @@ class MainGui(QMainWindow):
         self.setCentralWidget(self.central_widget)
         self.main_layout = QVBoxLayout()
         
+        self._create_log_section()
+        
         self._create_connection_section()
         
         self._create_sensors_section()
@@ -25,8 +27,6 @@ class MainGui(QMainWindow):
         self._create_global_settings_section()
         
         self._create_actions_section()
-        
-        self._create_log_section()
         
         self.central_widget.setLayout(self.main_layout)
         
