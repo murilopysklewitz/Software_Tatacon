@@ -13,4 +13,4 @@ mainGui.setWindowTitle("Tatacon Supremo")
 
 mainGui.show()
 
-app.exec()
+sys.exit(app.exec())
